@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>আমার হিসাব</title>
+<style>
+body{font-family:Arial,sans-serif;background:#f1f5f9;margin:0;padding:20px;color:#172554}
+.card{background:white;padding:20px;border-radius:15px;margin-bottom:15px;box-shadow:0 2px 8px #ddd}
+h1{text-align:center;color:#087f5b}
+input,select,button{width:100%;padding:13px;margin:7px 0;border:1px solid #ddd;border-radius:9px;box-sizing:border-box;font-size:16px}
+button{background:#087f5b;color:white;border:0;font-weight:bold}
+.balance{font-size:28px;color:#087f5b;font-weight:bold}
+.item{padding:12px;border-bottom:1px solid #ddd}
+small{color:#64748b}
+</style>
+</head>
+<body>
+<h1>আমার হিসাব</h1>
+<div class="card">
+<h3>বর্তমান ব্যালেন্স</h3>
+<div class="balance" id="balance">৳ ০</div>
+<p>মোট আয়: <span id="income">৳ ০</span></p>
+<p>মোট খরচ: <span id="expense">৳ ০</span></p>
+</div>
+<div class="card">
+<h3>নতুন হিসাব যোগ করুন</h3>
+<select id="type">
+<option value="income">আয়</option>
+<option value="expense">খরচ</option>
+</select>
+<input id="note" placeholder="বিবরণ লিখুন">
+<input id="amount" type="number" placeholder="টাকার পরিমাণ">
+<button onclick="add()">হিসাব যোগ করুন</button>
+</div>
+<div class="card">
+<h3>হিসাবের তালিকা</h3>
+<div id="list"></div>
+</div>
+<script>
+let data=JSON.parse(localStorage.getItem("hisab")||"[]");
+function save(){
+localStorage.setItem("hisab",JSON.stringify(data));
+show();
+}
+function add(){
+let type=document.getElementById("type").value;
+let note=document.getElementById("note").value.trim();
+let amount=Number(document.getElementById("amount").value);
+if(!note||amount<=0){alert("সঠিক তথ্য দিন");return;}
+data.unshift({type,note,amount});
+document.getElementById("note").value="";
+document.getElementById("amount").value="";
+save();
+}
+function removeItem(i){
+if(confirm("হিসাবটি মুছবেন?")){
+data.splice(i,1);save();
+}
+}
+function show(){
+let inc=0,exp=0;
+data.forEach(x=>{if(x.type==="income")inc+=x.amount;else exp+=x.amount;});
+document.getElementById("balance").innerText="৳ "+(inc-exp);
+document.getElementById("income").innerText="৳ "+inc;
+document.getElementById("expense").innerText="৳ "+exp;
+document.getElementById("list").innerHTML=data.map((x,i)=>
+`<div class="item">${x.note}<br>
+<b>${x.type==="income"?"+":"-"} ৳ ${x.amount}</b>
+<button onclick="removeItem(${i})">মুছুন</button></div>`
+).join("")||"এখনো কোনো হিসাব নেই";
+}
+show();
+</script>
+</body>
+  </html>
