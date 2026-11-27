@@ -1,0 +1,15 @@
+
+{
+  "name": "Amar Hisab",
+  "short_name": "Amar Hisab",
+  "description": "ব্যক্তিগত আয় ও ব্যয়ের হিসাব",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f1f5f9",
+  "theme_color": "#087f5b",
+  "dir": "ltr",
+  "lang": "bn",
+  "id": "/"
+}
